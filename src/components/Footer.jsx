@@ -51,9 +51,6 @@ export default function Footer() {
           <p className="text-sm text-muted-foreground">
             © 2024 Loanzy. Built for Techfiesta – FD006
           </p>
-          <p className="text-sm text-muted-foreground mt-2 md:mt-0">
-            Made with ❤️ for first-time borrowers
-          </p>
         </div>
       </div>
     </footer>
