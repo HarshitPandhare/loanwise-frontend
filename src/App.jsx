@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SignedIn, SignedOut, RedirectToSignIn } from "@clerk/clerk-react";
+import ScrollToTop from "./components/ScrollToTop";
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
@@ -12,6 +13,7 @@ import EligibilityForm from "./pages/EligibilityForm";
 import EligibilityResult from "./pages/EligibilityResult";
 import WhatCanIAfford from "./pages/WhatCanIAfford";
 import CompareLoan from "./pages/CompareLoan";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,53 +36,62 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
-          
+
           {/* Protected Routes */}
-          <Route 
-            path="/dashboard" 
+          <Route
+            path="/dashboard"
             element={
               <ProtectedRoute>
                 <Dashboard />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/eligibility" 
+          <Route
+            path="/eligibility"
             element={
               <ProtectedRoute>
                 <EligibilityForm />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/eligibility/result" 
+          <Route
+            path="/eligibility/result"
             element={
               <ProtectedRoute>
                 <EligibilityResult />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/afford" 
+          <Route
+            path="/afford"
             element={
               <ProtectedRoute>
                 <WhatCanIAfford />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/compare" 
+          <Route
+            path="/compare"
             element={
               <ProtectedRoute>
                 <CompareLoan />
               </ProtectedRoute>
-            } 
+            }
           />
-          
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
