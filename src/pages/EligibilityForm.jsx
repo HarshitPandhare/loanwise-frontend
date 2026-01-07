@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { formatCurrency } from '@/lib/utils';
+import { useApi } from "@/lib/api";
 
 export default function EligibilityForm() {
   const navigate = useNavigate();
@@ -25,10 +26,14 @@ export default function EligibilityForm() {
     desiredTenure: 36,
   });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const params = new URLSearchParams(formData);
-    navigate(`/eligibility/result?${params.toString()}`);
+  const { fetchWithAuth } = useApi();
+
+  const handleSubmit = async (formData) => {
+    const response = await fetchWithAuth("http://localhost:8000/api/check-eligibility", {
+      method: "POST",
+      body: JSON.stringify(formData),
+    });
+    // ... rest of your code
   };
 
   return (

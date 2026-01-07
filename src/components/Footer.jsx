@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+// import img from "../../public/favicon.ico"
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="flex items-center space-x-2 mb-4">
               <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">L</span>
+                <img src="../../public/favicon.ico" alt='logo'/>
               </div>
               <span className="font-bold text-xl gradient-text">Loanzy</span>
             </Link>
