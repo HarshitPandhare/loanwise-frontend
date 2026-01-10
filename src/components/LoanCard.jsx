@@ -11,11 +11,8 @@ export default function LoanCard({
   interestRange, 
   maxAmount,
   loanType,
-  href,
   className 
 }) {
-  const linkTo = href || (loanType === 'education' ? '/education-loan' : `/eligibility?type=${loanType}`);
-  
   return (
     <Card className={cn("hover-lift border-border/50 group", className)}>
       <CardContent className="p-6">
@@ -36,7 +33,6 @@ export default function LoanCard({
             <p className="text-xs text-muted-foreground">Up to</p>
             <p className="font-semibold text-primary">{formatCurrency(maxAmount)}</p>
           </div>
-          <Link to={linkTo}>
           <Link
             to={
               loanType === "business"
