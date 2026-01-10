@@ -9,6 +9,9 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import Dashboard from "./pages/Dashboard";
+import EligibilityFormBusiness from "@/pages/EligibilityFormBusiness";
+import EligibilityResultBusiness from "@/pages/EligibilityResultBusiness";
+
 import EligibilityForm from "./pages/EligibilityForm";
 import EligibilityResult from "./pages/EligibilityResult";
 import WhatCanIAfford from "./pages/WhatCanIAfford";
@@ -59,6 +62,24 @@ const App = () => (
               </ProtectedRoute>
             }
           />
+
+          <Route
+          path="/eligibility/business"
+          element={
+            <ProtectedRoute>
+              <EligibilityFormBusiness />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+        path="/eligibility/business/result"
+        element={
+        <ProtectedRoute>
+        <EligibilityResultBusiness />
+        </ProtectedRoute>
+        }
+        />
+
           <Route
             path="/eligibility/result"
             element={

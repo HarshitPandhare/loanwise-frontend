@@ -33,7 +33,13 @@ export default function LoanCard({
             <p className="text-xs text-muted-foreground">Up to</p>
             <p className="font-semibold text-primary">{formatCurrency(maxAmount)}</p>
           </div>
-          <Link to={`/eligibility?type=${loanType}`}>
+          <Link
+            to={
+              loanType === "business"
+                ? "/eligibility/business"
+                : `/eligibility?type=${loanType}`
+            }
+          >
             <Button size="sm" variant="ghost" className="group/btn">
               Apply
               <ArrowRight className="w-4 h-4 ml-1 group-hover/btn:translate-x-1 transition-transform" />
