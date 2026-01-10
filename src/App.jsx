@@ -9,15 +9,11 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import Dashboard from "./pages/Dashboard";
-import ScrollToTop from "./components/ScrollToTop";
-import Profile from "./pages/Profile";
 import EligibilityFormBusiness from "@/pages/EligibilityFormBusiness";
 import EligibilityResultBusiness from "@/pages/EligibilityResultBusiness";
 
 import EligibilityForm from "./pages/EligibilityForm";
 import EligibilityResult from "./pages/EligibilityResult";
-import EducationLoanForm from "./pages/EducationLoanForm";
-import EducationLoanResult from "./pages/EducationLoanResult";
 import WhatCanIAfford from "./pages/WhatCanIAfford";
 import CompareLoan from "./pages/CompareLoan";
 import Profile from "./pages/Profile";
@@ -92,24 +88,6 @@ const App = () => (
               </ProtectedRoute>
             }
           />
-          <Route 
-            path="/education-loan" 
-            element={
-              <ProtectedRoute>
-                <EducationLoanForm />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/education-loan/result" 
-            element={
-              <ProtectedRoute>
-                <EducationLoanResult />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/afford" 
           <Route
             path="/afford"
             element={
@@ -134,7 +112,6 @@ const App = () => (
               </ProtectedRoute>
             }
           />
-          
 
           <Route path="*" element={<NotFound />} />
         </Routes>
