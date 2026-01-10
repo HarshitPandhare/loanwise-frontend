@@ -14,7 +14,18 @@ export default function LoanCard({
   href,
   className 
 }) {
-  const linkTo = href || (loanType === 'education' ? '/education-loan' : `/eligibility?type=${loanType}`);
+  const getLoanRoute = (type) => {
+    switch(type) {
+      case 'personal': return '/personal-loan';
+      case 'home': return '/home-loan';
+      case 'vehicle': return '/vehicle-loan';
+      case 'education': return '/education-loan';
+      case 'business': return '/business-loan';
+      default: return `/eligibility?type=${type}`;
+    }
+  };
+  
+  const linkTo = href || getLoanRoute(loanType);
   
   return (
     <Card className={cn("hover-lift border-border/50 group", className)}>

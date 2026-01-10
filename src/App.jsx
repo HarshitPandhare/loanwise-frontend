@@ -18,6 +18,14 @@ import EligibilityForm from "./pages/EligibilityForm";
 import EligibilityResult from "./pages/EligibilityResult";
 import EducationLoanForm from "./pages/EducationLoanForm";
 import EducationLoanResult from "./pages/EducationLoanResult";
+import PersonalLoanForm from "./pages/PersonalLoanForm";
+import PersonalLoanResult from "./pages/PersonalLoanResult";
+import HomeLoanForm from "./pages/HomeLoanForm";
+import HomeLoanResult from "./pages/HomeLoanResult";
+import VehicleLoanForm from "./pages/VehicleLoanForm";
+import VehicleLoanResult from "./pages/VehicleLoanResult";
+import BusinessLoanForm from "./pages/BusinessLoanForm";
+import BusinessLoanResult from "./pages/BusinessLoanResult";
 import WhatCanIAfford from "./pages/WhatCanIAfford";
 import CompareLoan from "./pages/CompareLoan";
 import Profile from "./pages/Profile";
@@ -91,6 +99,70 @@ const App = () => (
                 <EligibilityResult />
               </ProtectedRoute>
             }
+          />
+          <Route 
+            path="/personal-loan" 
+            element={
+              <ProtectedRoute>
+                <PersonalLoanForm />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/personal-loan/result" 
+            element={
+              <ProtectedRoute>
+                <PersonalLoanResult />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/home-loan" 
+            element={
+              <ProtectedRoute>
+                <HomeLoanForm />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/home-loan/result" 
+            element={
+              <ProtectedRoute>
+                <HomeLoanResult />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/vehicle-loan" 
+            element={
+              <ProtectedRoute>
+                <VehicleLoanForm />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/vehicle-loan/result" 
+            element={
+              <ProtectedRoute>
+                <VehicleLoanResult />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/business-loan" 
+            element={
+              <ProtectedRoute>
+                <BusinessLoanForm />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/business-loan/result" 
+            element={
+              <ProtectedRoute>
+                <BusinessLoanResult />
+              </ProtectedRoute>
+            } 
           />
           <Route 
             path="/education-loan" 
