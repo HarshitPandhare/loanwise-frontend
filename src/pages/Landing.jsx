@@ -13,7 +13,8 @@ import {
   ArrowRight,
   Shield,
   Zap,
-  PieChart
+  PieChart,
+  GraduationCap
 } from 'lucide-react';
 import { useAuth } from "@clerk/clerk-react";
 import { useEffect } from "react";
@@ -54,8 +55,14 @@ export default function Landing() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/afford">
+                <Link to="/education-loan">
                   <Button size="lg" className="w-full sm:w-auto gradient-primary border-0 hover:opacity-90 animate-pulse-glow">
+                    <GraduationCap className="w-5 h-5 mr-2" />
+                    Education Loan
+                  </Button>
+                </Link>
+                <Link to="/afford">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
                     <Calculator className="w-5 h-5 mr-2" />
                     What Can I Afford?
                   </Button>
