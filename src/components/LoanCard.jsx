@@ -4,14 +4,14 @@ import { ArrowRight } from 'lucide-react';
 import { cn, formatCurrency } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 
-export default function LoanCard({ 
-  icon: Icon, 
-  title, 
-  description, 
-  interestRange, 
+export default function LoanCard({
+  icon: Icon,
+  title,
+  description,
+  interestRange,
   maxAmount,
   loanType,
-  className 
+  className
 }) {
   return (
     <Card className={cn("hover-lift border-border/50 group", className)}>
@@ -24,10 +24,10 @@ export default function LoanCard({
             {interestRange}% p.a.
           </span>
         </div>
-        
+
         <h3 className="font-semibold text-lg mb-1">{title}</h3>
         <p className="text-sm text-muted-foreground mb-4">{description}</p>
-        
+
         <div className="flex items-center justify-between pt-4 border-t border-border">
           <div>
             <p className="text-xs text-muted-foreground">Up to</p>
@@ -37,7 +37,9 @@ export default function LoanCard({
             to={
               loanType === "business"
                 ? "/eligibility/business"
-                : `/eligibility?type=${loanType}`
+                : loanType === "vehicle"
+                  ? "/eligibility/vehicle"
+                  : `/eligibility?type=${loanType}`
             }
           >
             <Button size="sm" variant="ghost" className="group/btn">
