@@ -3,12 +3,12 @@ import Footer from '@/components/Footer';
 import FeatureCard from '@/components/FeatureCard';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { 
-  Calculator, 
-  CheckCircle2, 
-  Search, 
-  Heart, 
-  TrendingUp, 
+import {
+  Calculator,
+  CheckCircle2,
+  Search,
+  Heart,
+  TrendingUp,
   CreditCard,
   ArrowRight,
   Shield,
@@ -30,30 +30,30 @@ export default function Landing() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      
+
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 gradient-primary opacity-5" />
           <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
-          
+
           <div className="container relative px-4 md:px-6 py-16 md:py-24 lg:py-32">
             <div className="max-w-3xl mx-auto text-center">
               <div className="inline-flex items-center gap-2 bg-accent/50 rounded-full px-4 py-1.5 mb-6">
                 <Zap className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-primary">Techfiesta 2024 – FD006</span>
               </div>
-              
+
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                 Understand. Compare.{' '}
                 <span className="gradient-text">Apply for the Right Loan.</span>
               </h1>
-              
+
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                 First-time borrower? Loanzy helps you understand your eligibility, compare EMIs and interest rates, and find the perfect loan tailored to your financial profile.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/education-loan">
                   <Button size="lg" className="w-full sm:w-auto gradient-primary border-0 hover:opacity-90 animate-pulse-glow">
@@ -105,24 +105,24 @@ export default function Landing() {
                 Everything you need to understand your borrowing capacity and make informed loan decisions.
               </p>
             </div>
-            
+
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <FeatureCard 
+              <FeatureCard
                 icon={Search}
                 title="Reverse Loan Search"
                 description="Tell us your budget, and we'll find loans that fit your monthly payment capacity."
               />
-              <FeatureCard 
+              <FeatureCard
                 icon={Heart}
                 title="Financial Health Test"
                 description="Get a quick assessment of your financial health and loan readiness score."
               />
-              <FeatureCard 
+              <FeatureCard
                 icon={TrendingUp}
                 title="Eligibility Roadmap"
                 description="Personalized action plan to improve your loan eligibility and get better rates."
               />
-              <FeatureCard 
+              <FeatureCard
                 icon={CreditCard}
                 title="Credit Score Lab"
                 description="Understand how your credit score affects your loan options and interest rates."
@@ -167,7 +167,7 @@ export default function Landing() {
                   </div>
                   <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.description}</p>
-                  
+
                   {index < 2 && (
                     <div className="hidden md:block absolute top-8 left-[60%] w-[80%]">
                       <ArrowRight className="w-6 h-6 text-muted-foreground/30" />
