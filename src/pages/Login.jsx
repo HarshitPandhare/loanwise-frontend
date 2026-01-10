@@ -13,16 +13,18 @@ export default function Login() {
       <div className="w-full max-w-md relative z-10">
         <Link to="/" className="flex items-center justify-center space-x-2 mb-4">
           <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center">
-            <img src="../../favicon.ico" alt='logo'/>
+            <img src="../../favicon.ico" alt='logo' />
           </div>
           <span className="font-bold text-2xl gradient-text">Loanzy</span>
         </Link>
-        <SignIn 
-          routing="path" 
+        <SignIn
+          routing="path"
           path="/login"
           signUpUrl="/signup"
-          afterSignInUrl="/dashboard"
+          forceRedirectUrl="/dashboard"
+          fallbackRedirectUrl="/dashboard"
         />
+
       </div>
     </div>
   );

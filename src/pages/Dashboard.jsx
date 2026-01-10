@@ -1,13 +1,42 @@
+import { useState, useEffect } from 'react';
+import { useApi } from '@/lib/api';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import LoanCard from '@/components/LoanCard';
 import ToolCard from '@/components/ToolCard';
+import DashboardBanner from '@/components/DashboardBanner';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatCurrency } from '@/lib/utils';
-import { Home, Car, GraduationCap, Briefcase, User, Calculator, GitCompare, TrendingUp, CreditCard } from 'lucide-react';
+import { Home, Car, GraduationCap, Briefcase, User, Calculator, GitCompare, TrendingUp, CreditCard, Loader2 } from 'lucide-react';
 
 export default function Dashboard() {
-  const monthlyIncome = 75000;
+  const { getProfile } = useApi();
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const data = await getProfile();
+        setProfile(data);
+      } catch (error) {
+        console.error("Failed to fetch profile", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProfile();
+  }, []);
+
+  const calculateMissingFields = (user) => {
+    if (!user) return [];
+    const required = ['fullName', 'age', 'phone', 'address', 'employmentStatus', 'email', 'monthlyIncome', 'incomeSource'];
+    return required.filter(field => !user[field] && user[field] !== 0);
+  };
+
+  const missingFields = profile ? calculateMissingFields(profile) : [];
+
+  const monthlyIncome = profile?.monthlyIncome || 0;
   const maxAffordableEMI = Math.round(monthlyIncome * 0.4);
 
   const loanTypes = [
@@ -25,10 +54,25 @@ export default function Dashboard() {
     { icon: CreditCard, title: 'Credit Score Lab', description: 'Understand your credit impact', href: '/eligibility' },
   ];
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-muted/20">
       <Header />
       <main className="flex-1 container px-4 md:px-6 py-8">
+        {profile && (
+          <DashboardBanner
+            isComplete={profile.isComplete}
+            missingFields={missingFields}
+          />
+        )}
+
         <Card className="mb-8 gradient-primary border-0">
           <CardContent className="p-6 md:p-8">
             <div className="text-primary-foreground">
@@ -36,7 +80,11 @@ export default function Dashboard() {
               <h2 className="text-2xl md:text-3xl font-bold mb-2">
                 You can safely afford EMIs up to {formatCurrency(maxAffordableEMI)}/month
               </h2>
-              <p className="opacity-80">This is calculated as 40% of your estimated monthly income.</p>
+              <p className="opacity-80">
+                {monthlyIncome > 0
+                  ? "This is calculated as 40% of your estimated monthly income."
+                  : "Update your income in Profile to see accurate estimates."}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -51,7 +99,13 @@ export default function Dashboard() {
         <section>
           <h2 className="text-2xl font-bold mb-6">Financial Tools</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {tools.map((tool, i) => <ToolCard key={i} {...tool} />)}
+            {tools.map((tool, i) => (
+              <ToolCard
+                key={i}
+                {...tool}
+                disabled={!profile?.isComplete}
+              />
+            ))}
           </div>
         </section>
       </main>
