@@ -58,13 +58,16 @@ export default function HomeLoanForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          loanType: 'HOME',
           applicantDetails,
           propertyDetails,
           loanDetails,
           coApplicantDetails,
         }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
       const result = await response.json();
 
@@ -77,7 +80,7 @@ export default function HomeLoanForm() {
     } catch (error) {
       console.error('Error checking home loan eligibility:', error);
 
-      // Mock result for testing when API is not available
+      // Fallback to mock result only if API fails
       const totalIncome = applicantDetails.monthlyIncome + coApplicantDetails.monthlyIncome;
       const maxLoanByIncome = totalIncome * 60;
       const maxLoanByProperty = propertyDetails.propertyValue * 0.8;
@@ -91,7 +94,7 @@ export default function HomeLoanForm() {
         recommendedTenureYears: loanDetails.preferredTenureYears,
         estimatedMonthlyEMI: Math.round((approvedAmount * 0.008)),
         totalPayableAmount: Math.round((approvedAmount * 0.008) * loanDetails.preferredTenureYears * 12),
-        remarks: 'Based on your profile and property value, you are eligible for a home loan. Please proceed with document submission.'
+        remarks: 'API unavailable - showing estimated results. Based on your profile and property value, you may be eligible for a home loan.'
       };
 
       navigate('/home-loan/result', {

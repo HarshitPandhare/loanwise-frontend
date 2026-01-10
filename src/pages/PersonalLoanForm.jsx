@@ -50,11 +50,14 @@ export default function PersonalLoanForm() {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    loanType: 'PERSONAL',
                     applicantDetails,
                     loanDetails,
                 }),
             });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
 
             const result = await response.json();
 
@@ -67,7 +70,7 @@ export default function PersonalLoanForm() {
         } catch (error) {
             console.error('Error checking personal loan eligibility:', error);
             
-            // Mock result for testing when API is not available
+            // Fallback to mock result only if API fails
             const mockResult = {
                 eligibilityStatus: 'Eligible',
                 riskScore: applicantDetails.creditScore >= 750 ? 85 : applicantDetails.creditScore >= 700 ? 75 : 65,
@@ -76,7 +79,7 @@ export default function PersonalLoanForm() {
                 recommendedTenureYears: loanDetails.preferredTenureYears,
                 estimatedMonthlyEMI: Math.round((Math.min(applicantDetails.monthlyIncome * 60, loanDetails.requestedLoanAmount) * 0.02)),
                 totalPayableAmount: Math.round((Math.min(applicantDetails.monthlyIncome * 60, loanDetails.requestedLoanAmount) * 0.02) * loanDetails.preferredTenureYears * 12),
-                remarks: 'Based on your profile, you are eligible for a personal loan. Please proceed with document submission.'
+                remarks: 'API unavailable - showing estimated results. Based on your profile, you may be eligible for a personal loan.'
             };
             
             navigate('/personal-loan/result', {

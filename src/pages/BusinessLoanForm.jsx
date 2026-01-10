@@ -49,12 +49,15 @@ export default function BusinessLoanForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          loanType: 'BUSINESS',
           applicantDetails,
           businessDetails,
           loanDetails,
         }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
       const result = await response.json();
       
@@ -83,7 +86,7 @@ export default function BusinessLoanForm() {
         recommendedTenureYears: loanDetails.preferredTenureYears,
         estimatedMonthlyEMI: Math.round((approvedAmount * 0.025)),
         totalPayableAmount: Math.round((approvedAmount * 0.025) * loanDetails.preferredTenureYears * 12),
-        remarks: `Based on your business profile and ${businessDetails.businessAgeYears} years of business experience, you are eligible for a business loan.`
+        remarks: `API unavailable - showing estimated results. Based on your business profile and ${businessDetails.businessAgeYears} years of business experience, you may be eligible for a business loan.`
       };
       
       navigate('/business-loan/result', { 

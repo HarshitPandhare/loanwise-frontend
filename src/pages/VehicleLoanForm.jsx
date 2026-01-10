@@ -47,12 +47,15 @@ export default function VehicleLoanForm() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          loanType: 'VEHICLE',
           applicantDetails,
           vehicleDetails,
           loanDetails,
         }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
       const result = await response.json();
       
@@ -78,7 +81,7 @@ export default function VehicleLoanForm() {
         recommendedTenureYears: loanDetails.preferredTenureYears,
         estimatedMonthlyEMI: Math.round((approvedAmount * 0.02)),
         totalPayableAmount: Math.round((approvedAmount * 0.02) * loanDetails.preferredTenureYears * 12),
-        remarks: `Based on your profile, you are eligible for a ${vehicleDetails.vehicleType.toLowerCase()} loan. Please proceed with document submission.`
+        remarks: `API unavailable - showing estimated results. Based on your profile, you may be eligible for a ${vehicleDetails.vehicleType.toLowerCase()} loan.`
       };
       
       navigate('/vehicle-loan/result', { 
