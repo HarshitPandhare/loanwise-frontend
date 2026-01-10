@@ -11,6 +11,8 @@ import SignUp from "./pages/SignUp";
 import Dashboard from "./pages/Dashboard";
 import EligibilityFormBusiness from "@/pages/EligibilityFormBusiness";
 import EligibilityResultBusiness from "@/pages/EligibilityResultBusiness";
+import VehicleLoan from "@/pages/VehicleLoan";
+import VehicleLoanResult from "@/pages/VehicleLoanResult";
 
 import EligibilityForm from "./pages/EligibilityForm";
 import EligibilityResult from "./pages/EligibilityResult";
@@ -64,21 +66,38 @@ const App = () => (
           />
 
           <Route
-          path="/eligibility/business"
-          element={
-            <ProtectedRoute>
-              <EligibilityFormBusiness />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-        path="/eligibility/business/result"
-        element={
-        <ProtectedRoute>
-        <EligibilityResultBusiness />
-        </ProtectedRoute>
-        }
-        />
+            path="/eligibility/business"
+            element={
+              <ProtectedRoute>
+                <EligibilityFormBusiness />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/eligibility/business/result"
+            element={
+              <ProtectedRoute>
+                <EligibilityResultBusiness />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/eligibility/vehicle"
+            element={
+              <ProtectedRoute>
+                <VehicleLoan />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/eligibility/vehicle/result"
+            element={
+              <ProtectedRoute>
+                <VehicleLoanResult />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/eligibility/result"
